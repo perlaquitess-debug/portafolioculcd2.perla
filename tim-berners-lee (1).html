@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tim Berners-Lee — El Padre de la Web | Cultura Digital</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:        #16140f;
+    --ink-2:      #3a3730;
+    --ink-3:      #7a7668;
+    --paper:      #f4f0e8;
+    --paper-2:    #ece8de;
+    --paper-3:    #e2ddd2;
+    --cream:      #faf8f3;
+    --red:        #b83a1e;
+    --red-dark:   #7d2510;
+    --red-light:  #f2ddd8;
+    --gold:       #c5891a;
+    --gold-light: #f5e8cc;
+    --blue:       #1a3a6e;
+    --blue-light: #dae4f5;
+    --border:     rgba(22,20,15,0.10);
+    --serif:      'Playfair Display', Georgia, serif;
+    --body:       'Crimson Pro', Georgia, serif;
+    --mono:       'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 18px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ═══════════════════════════════════════
+     BACK BUTTON — Fixed floating
+  ═══════════════════════════════════════ */
+  .btn-back {
+    position: fixed;
+    top: 24px;
+    left: 24px;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(244,240,232,0.90);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 9px 18px 9px 14px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--ink-2);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    box-shadow: 0 2px 16px rgba(22,20,15,0.10);
+  }
+  .btn-back:hover {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+    transform: translateX(-3px);
+    box-shadow: 0 4px 24px rgba(22,20,15,0.22);
+  }
+  .btn-back svg {
+    width: 14px; height: 14px;
+    transition: transform 0.25s ease;
+    flex-shrink: 0;
+  }
+  .btn-back:hover svg { transform: translateX(-3px); }
+
+  /* ═══════════════════════════════════════
+     HERO — Cover distinta a la portada principal
+     Concepto: Terminal / Código + Editorial
+     Fondo casi negro con textura de cuadrícula
+     y texto que emerge como si se "compilara"
+  ═══════════════════════════════════════ */
+  .hero {
+    min-height: 100vh;
+    background: #0e0c08;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* Cuadrícula de fondo */
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(197,137,26,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(197,137,26,0.07) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  /* Líneas diagonales decorativas */
+  .hero-lines {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    opacity: 0.12;
+  }
+  .hero-lines svg { width: 100%; height: 100%; }
+
+  /* Gradiente de vignetado */
+  .hero-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 80% at 30% 60%, transparent 40%, #0e0c08 100%);
+  }
+
+  /* Banda superior con metadatos */
+  .hero-topbar {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 56px 0;
+    border-bottom: 1px solid rgba(197,137,26,0.15);
+    padding-bottom: 16px;
+  }
+  .hero-topbar-left {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: rgba(197,137,26,0.6);
+  }
+  .hero-topbar-right {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: rgba(197,137,26,0.4);
+  }
+
+  /* Cuerpo del hero */
+  .hero-body {
+    position: relative;
+    z-index: 10;
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    align-items: center;
+    padding: 64px 56px 80px;
+  }
+
+  /* Lado izquierdo — texto */
+  .hero-left {
+    padding-right: 64px;
+  }
+
+  .hero-edition {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+  .hero-edition-line {
+    width: 32px; height: 1px;
+    background: var(--red);
+  }
+  .hero-edition-text {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+
+  .hero-category {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(244,240,232,0.35);
+    margin-bottom: 20px;
+  }
+
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(52px, 6.5vw, 88px);
+    font-weight: 900;
+    line-height: 0.88;
+    letter-spacing: -0.02em;
+    color: var(--paper);
+    margin-bottom: 8px;
+  }
+  .hero-name .line-italic {
+    font-style: italic;
+    color: var(--gold);
+    display: block;
+  }
+  .hero-name .line-normal { display: block; }
+
+  .hero-surname {
+    font-family: var(--serif);
+    font-size: clamp(28px, 3.5vw, 48px);
+    font-weight: 400;
+    font-style: italic;
+    color: rgba(244,240,232,0.5);
+    margin-bottom: 36px;
+    line-height: 1;
+    letter-spacing: 0.01em;
+  }
+
+  .hero-desc {
+    font-family: var(--body);
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.65;
+    color: rgba(244,240,232,0.55);
+    max-width: 420px;
+    margin-bottom: 48px;
+    border-left: 2px solid var(--red);
+    padding-left: 20px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+  }
+  .hero-stat-num {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .hero-stat-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(244,240,232,0.3);
+    margin-top: 6px;
+  }
+
+  /* Lado derecho — ilustración de código */
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-code-block {
+    background: rgba(244,240,232,0.03);
+    border: 1px solid rgba(197,137,26,0.2);
+    border-radius: 8px;
+    padding: 32px 36px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.85;
+    width: 100%;
+    max-width: 460px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-code-block::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--red), var(--gold));
+  }
+
+  .code-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(197,137,26,0.12);
+  }
+  .code-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+  .code-dot.r { background: #ff5f57; }
+  .code-dot.y { background: #ffbd2e; }
+  .code-dot.g { background: #28c840; }
+  .code-filename {
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    color: rgba(197,137,26,0.5);
+    margin-left: 8px;
+  }
+
+  .code-line { display: flex; gap: 16px; }
+  .code-num {
+    color: rgba(197,137,26,0.25);
+    user-select: none;
+    min-width: 20px;
+    text-align: right;
+  }
+  .code-comment { color: rgba(197,137,26,0.4); font-style: italic; }
+  .code-tag { color: #e06c75; }
+  .code-attr { color: #e5c07b; }
+  .code-val { color: #98c379; }
+  .code-text { color: rgba(244,240,232,0.75); }
+  .code-key { color: #c678dd; }
+  .code-indent-1 { padding-left: 16px; }
+  .code-indent-2 { padding-left: 32px; }
+
+  /* Scroll indicator */
+  .hero-scroll {
+    position: absolute;
+    bottom: 32px;
+    left: 56px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(244,240,232,0.25);
+  }
+  .scroll-bar {
+    width: 48px; height: 1px;
+    background: rgba(244,240,232,0.15);
+    position: relative;
+    overflow: hidden;
+  }
+  .scroll-bar::after {
+    content: '';
+    position: absolute;
+    left: -100%;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    background: var(--gold);
+    animation: scrollSlide 2.4s ease-in-out infinite;
+  }
+  @keyframes scrollSlide {
+    0% { left: -50%; }
+    100% { left: 150%; }
+  }
+
+  /* ═══════════════════════════════════════
+     TRANSICIÓN Hero → Artículo
+  ═══════════════════════════════════════ */
+  .transition-band {
+    background: var(--ink);
+    padding: 20px 56px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .transition-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(244,240,232,0.3);
+  }
+  .transition-read {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: rgba(197,137,26,0.6);
+  }
+
+  /* ═══════════════════════════════════════
+     ARTÍCULO PRINCIPAL
+  ═══════════════════════════════════════ */
+  .article {
+    background: var(--paper);
+    position: relative;
+  }
+
+  /* Columna principal centrada */
+  .article-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 80px 40px 120px;
+  }
+
+  /* ── Cita de apertura ── */
+  .opening-quote {
+    font-family: var(--serif);
+    font-size: clamp(20px, 2.8vw, 28px);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--ink);
+    padding: 0 0 0 28px;
+    border-left: 3px solid var(--red);
+    margin-bottom: 16px;
+  }
+  .opening-cite {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    padding-left: 28px;
+    margin-bottom: 56px;
+  }
+
+  /* ── Etiquetas ── */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 48px;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 2px;
+  }
+  .tag-red   { background: var(--red-light);  color: var(--red-dark); }
+  .tag-gold  { background: var(--gold-light); color: #7a5010; }
+  .tag-blue  { background: var(--blue-light); color: var(--blue); }
+
+  /* ── Sección heading ── */
+  .section-eyebrow {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 12px;
+  }
+  h2.section-title {
+    font-family: var(--serif);
+    font-size: clamp(26px, 3.5vw, 38px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+
+  /* ── Texto corrido ── */
+  .prose {
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.78;
+    color: var(--ink-2);
+    margin-bottom: 28px;
+  }
+  .prose strong { font-weight: 600; color: var(--ink); }
+  .prose em { font-style: italic; color: var(--ink); }
+
+  /* ── Cards de datos ── */
+  .data-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 48px 0;
+  }
+  .data-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px 20px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .data-card:hover {
+    border-color: var(--red);
+    transform: translateY(-2px);
+  }
+  .data-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    height: 2px; width: 0;
+    background: var(--red);
+    transition: width 0.3s ease;
+  }
+  .data-card:hover::after { width: 100%; }
+  .data-num {
+    font-family: var(--serif);
+    font-size: 38px;
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+  }
+  .data-num sup { font-size: 20px; vertical-align: super; }
+  .data-desc {
+    font-family: var(--body);
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink-3);
+    line-height: 1.5;
+  }
+
+  /* ── Línea de tiempo ── */
+  .timeline {
+    margin: 56px 0;
+    border-top: 1px solid var(--border);
+    padding-top: 32px;
+  }
+  .timeline-heading {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 36px;
+  }
+
+  .tl-item {
+    display: grid;
+    grid-template-columns: 72px 2px 1fr;
+    gap: 0 24px;
+    margin-bottom: 36px;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .tl-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .tl-year {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--red);
+    text-align: right;
+    padding-top: 3px;
+    letter-spacing: -0.01em;
+  }
+
+  .tl-track {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .tl-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--red);
+    border: 2px solid var(--paper);
+    outline: 2px solid var(--red);
+    flex-shrink: 0;
+    margin-top: 4px;
+    position: relative;
+    z-index: 1;
+  }
+  .tl-line {
+    flex: 1;
+    width: 1px;
+    background: var(--border);
+    margin-top: 6px;
+  }
+  .tl-item:last-child .tl-line { display: none; }
+
+  .tl-content h4 {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+    line-height: 1.25;
+  }
+  .tl-content p {
+    font-family: var(--body);
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--ink-2);
+    line-height: 1.65;
+  }
+
+  /* ── Pull quote ── */
+  .pull-quote {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 56px 64px;
+    margin: 56px -40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .pull-quote::before {
+    content: '"';
+    position: absolute;
+    top: -24px; left: 32px;
+    font-family: var(--serif);
+    font-size: 200px;
+    line-height: 1;
+    font-weight: 900;
+    color: rgba(197,137,26,0.08);
+    pointer-events: none;
+  }
+  /* línea lateral dorada */
+  .pull-quote::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 32px; bottom: 32px;
+    width: 3px;
+    background: var(--gold);
+  }
+  .pull-quote p {
+    font-family: var(--serif);
+    font-size: clamp(18px, 2.5vw, 24px);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.55;
+    color: rgba(244,240,232,0.92);
+    position: relative;
+    z-index: 1;
+    margin-bottom: 20px;
+  }
+  .pull-quote cite {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-style: normal;
+    position: relative;
+    z-index: 1;
+    display: block;
+  }
+
+  /* ── Diagrama de los 3 pilares ── */
+  .pillars {
+    margin: 48px 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .pillar {
+    padding: 28px 24px;
+    border-right: 1px solid var(--border);
+    position: relative;
+    transition: background 0.2s;
+  }
+  .pillar:last-child { border-right: none; }
+  .pillar:hover { background: var(--cream); }
+  .pillar-acronym {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+    line-height: 1;
+  }
+  .pillar-acronym.red  { color: var(--red); }
+  .pillar-acronym.gold { color: var(--gold); }
+  .pillar-acronym.blue { color: var(--blue); }
+  .pillar-full {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.10em;
+    color: var(--ink-3);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .pillar-desc {
+    font-family: var(--body);
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--ink-2);
+    line-height: 1.55;
+  }
+
+  /* ── Separador ornamental ── */
+  .ornament {
+    text-align: center;
+    margin: 48px 0;
+    color: var(--ink-3);
+    letter-spacing: 20px;
+    font-size: 8px;
+  }
+
+  /* ── Caja de legado ── */
+  .legacy-box {
+    background: var(--paper-2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 4px 4px 0;
+    padding: 28px 32px;
+    margin: 40px 0;
+  }
+  .legacy-box-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .legacy-box p {
+    font-family: var(--body);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.7;
+    color: var(--ink-2);
+  }
+  .legacy-box strong { color: var(--ink); font-weight: 600; }
+
+  /* ── Footer del artículo ── */
+  .article-footer {
+    background: var(--ink);
+    padding: 36px 56px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-brand {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-style: italic;
+    font-weight: 700;
+    color: rgba(244,240,232,0.3);
+  }
+  .footer-back {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(244,240,232,0.4);
+    cursor: pointer;
+    background: none;
+    border: none;
+    transition: color 0.2s;
+  }
+  .footer-back:hover { color: var(--gold); }
+  .footer-back svg { width: 14px; height: 14px; }
+  .footer-next {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(244,240,232,0.4);
+    cursor: pointer;
+    background: none;
+    border: none;
+    transition: color 0.2s;
+  }
+  .footer-next:hover { color: var(--gold); }
+  .footer-next svg { width: 14px; height: 14px; }
+
+  /* ── Scroll Top ── */
+  .scroll-top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: fit-content;
+    margin: 64px auto 0;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 10px 22px;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .scroll-top:hover {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .scroll-top svg { width: 12px; height: 12px; }
+
+  /* ── Animaciones de entrada ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-left > * {
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards;
+  }
+  .hero-edition   { animation-delay: 0.1s; }
+  .hero-category  { animation-delay: 0.2s; }
+  .hero-name      { animation-delay: 0.3s; }
+  .hero-surname   { animation-delay: 0.4s; }
+  .hero-desc      { animation-delay: 0.5s; }
+  .hero-stats     { animation-delay: 0.65s; }
+
+  .hero-right {
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.5s forwards;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 768px) {
+    .hero-body { grid-template-columns: 1fr; padding: 48px 28px 64px; }
+    .hero-left { padding-right: 0; margin-bottom: 40px; }
+    .hero-topbar { padding: 20px 28px 16px; }
+    .transition-band { padding: 16px 28px; }
+    .article-inner { padding: 56px 24px 80px; }
+    .pull-quote { margin: 48px -24px; padding: 44px 40px; }
+    .data-row { grid-template-columns: 1fr 1fr; }
+    .pillars { grid-template-columns: 1fr; }
+    .pillar { border-right: none; border-bottom: 1px solid var(--border); }
+    .pillar:last-child { border-bottom: none; }
+    .article-footer { padding: 28px; flex-wrap: wrap; gap: 16px; }
+    .hero-scroll { left: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════ BOTÓN VOLVER (fijo) ═══════ -->
+<a class="btn-back" href="index.html" onclick="if(history.length>1){history.back();return false;}">
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"
+       stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 3L5 8L10 13"/>
+  </svg>
+  Portada
+</a>
+
+
+<!-- ═══════════════════════════════════════════
+     HERO — Portada del artículo
+     (Distinta a la portada principal:
+      fondo negro, estética de terminal/código,
+      tipografía de gran escala con contraste alto)
+════════════════════════════════════════════ -->
+<section class="hero">
+
+  <!-- Fondo cuadrícula dorada -->
+  <div class="hero-grid"></div>
+
+  <!-- Líneas diagonales SVG decorativas -->
+  <div class="hero-lines">
+    <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+      <line x1="0"    y1="0"   x2="1200" y2="800" stroke="#c5891a" stroke-width="0.5"/>
+      <line x1="200"  y1="0"   x2="1200" y2="600" stroke="#c5891a" stroke-width="0.3"/>
+      <line x1="0"    y1="200" x2="1000" y2="800" stroke="#c5891a" stroke-width="0.3"/>
+      <line x1="600"  y1="0"   x2="1200" y2="400" stroke="#b83a1e" stroke-width="0.2"/>
+      <line x1="0"    y1="400" x2="600"  y2="800" stroke="#b83a1e" stroke-width="0.2"/>
+      <!-- Nodos de red -->
+      <circle cx="180" cy="140" r="3" fill="#c5891a"/>
+      <circle cx="620" cy="260" r="5" fill="#c5891a"/>
+      <circle cx="980" cy="180" r="3" fill="#c5891a"/>
+      <circle cx="400" cy="520" r="4" fill="#b83a1e"/>
+      <circle cx="820" cy="580" r="3" fill="#b83a1e"/>
+      <line x1="180" y1="140" x2="620" y2="260" stroke="#c5891a" stroke-width="0.6"/>
+      <line x1="620" y1="260" x2="980" y2="180" stroke="#c5891a" stroke-width="0.6"/>
+      <line x1="620" y1="260" x2="400" y2="520" stroke="#b83a1e" stroke-width="0.4"/>
+      <line x1="400" y1="520" x2="820" y2="580" stroke="#b83a1e" stroke-width="0.4"/>
+    </svg>
+  </div>
+
+  <!-- Vignetado -->
+  <div class="hero-vignette"></div>
+
+  <!-- Barra superior -->
+  <div class="hero-topbar">
+    <span class="hero-topbar-left">index.html &nbsp;/&nbsp; Pioneros &nbsp;/&nbsp; #001</span>
+    <span class="hero-topbar-right">1989 — 2025 &nbsp;·&nbsp; 8 MIN DE LECTURA</span>
+  </div>
+
+  <!-- Cuerpo del hero -->
+  <div class="hero-body">
+
+    <!-- Lado izquierdo: texto -->
+    <div class="hero-left">
+      <div class="hero-edition">
+        <div class="hero-edition-line"></div>
+        <span class="hero-edition-text">Figura fundacional</span>
+      </div>
+
+      <div class="hero-category">Historia de la tecnología</div>
+
+      <h1 class="hero-name">
+        <span class="line-normal">Tim</span>
+        <span class="line-italic">Berners</span>
+      </h1>
+      <div class="hero-surname">— Lee</div>
+
+      <p class="hero-desc">
+        El físico británico que en 1989 escribió una propuesta en el CERN y regaló al mundo la World Wide Web, sin patentar un solo byte.
+      </p>
+
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">1989</div>
+          <div class="hero-stat-label">Año de la propuesta</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">$0</div>
+          <div class="hero-stat-label">Lo que cobró</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">5B+</div>
+          <div class="hero-stat-label">Usuarios heredados</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lado derecho: bloque de código decorativo -->
+    <div class="hero-right">
+      <div class="hero-code-block">
+        <div class="code-header">
+          <div class="code-dot r"></div>
+          <div class="code-dot y"></div>
+          <div class="code-dot g"></div>
+          <span class="code-filename">proposal_1989.html</span>
+        </div>
+
+        <div class="code-line"><span class="code-num">01</span><span class="code-comment">&lt;!-- Information Management: A Proposal --&gt;</span></div>
+        <div class="code-line"><span class="code-num">02</span><span class="code-comment">&lt;!-- Author: T. Berners-Lee, CERN 1989 --&gt;</span></div>
+        <div class="code-line"><span class="code-num">03</span><span class="code-text">&nbsp;</span></div>
+        <div class="code-line"><span class="code-num">04</span><span class="code-tag">&lt;html&gt;</span></div>
+        <div class="code-line code-indent-1"><span class="code-num">05</span><span class="code-tag">&lt;head&gt;</span></div>
+        <div class="code-line code-indent-2"><span class="code-num">06</span><span class="code-tag">&lt;title&gt;</span><span class="code-text">The World Wide Web</span><span class="code-tag">&lt;/title&gt;</span></div>
+        <div class="code-line code-indent-1"><span class="code-num">07</span><span class="code-tag">&lt;/head&gt;</span></div>
+        <div class="code-line code-indent-1"><span class="code-num">08</span><span class="code-tag">&lt;body&gt;</span></div>
+        <div class="code-line code-indent-2"><span class="code-num">09</span><span class="code-tag">&lt;h1&gt;</span><span class="code-text">This is for everyone.</span><span class="code-tag">&lt;/h1&gt;</span></div>
+        <div class="code-line code-indent-2"><span class="code-num">10</span><span class="code-tag">&lt;a </span><span class="code-attr">href=</span><span class="code-val">"http://info.cern.ch"</span><span class="code-tag">&gt;</span></div>
+        <div class="code-line code-indent-2"><span class="code-num">11</span><span class="code-text">&nbsp; First website ever</span></div>
+        <div class="code-line code-indent-2"><span class="code-num">12</span><span class="code-tag">&lt;/a&gt;</span></div>
+        <div class="code-line code-indent-1"><span class="code-num">13</span><span class="code-tag">&lt;/body&gt;</span></div>
+        <div class="code-line"><span class="code-num">14</span><span class="code-tag">&lt;/html&gt;</span></div>
+        <div class="code-line"><span class="code-num">15</span><span class="code-comment">&lt;!-- "Vague but exciting" — Mike Sendall --&gt;</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Indicador de scroll -->
+  <div class="hero-scroll">
+    <div class="scroll-bar"></div>
+    Leer artículo
+  </div>
+</section>
+
+
+<!-- Banda de transición -->
+<div class="transition-band">
+  <span class="transition-label">index.html &nbsp;·&nbsp; Pioneros de la Web</span>
+  <span class="transition-read">↓ &nbsp;Nota completa</span>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     CUERPO DEL ARTÍCULO
+════════════════════════════════════════════ -->
+<main class="article">
+  <div class="article-inner">
+
+    <!-- Cita de apertura -->
+    <blockquote class="opening-quote">
+      "Esta es para todos."
+    </blockquote>
+    <p class="opening-cite">— Tim Berners-Lee · Juegos Olímpicos, Londres 2012</p>
+
+    <!-- Tags -->
+    <div class="tags">
+      <span class="tag tag-red">World Wide Web</span>
+      <span class="tag tag-gold">CERN · 1989</span>
+      <span class="tag tag-blue">HTML</span>
+      <span class="tag tag-blue">HTTP</span>
+      <span class="tag tag-blue">URL</span>
+      <span class="tag tag-gold">W3C</span>
+      <span class="tag tag-red">Acceso abierto</span>
+    </div>
+
+    <!-- ── SECCIÓN 1 ── -->
+    <p class="section-eyebrow">Origen</p>
+    <h2 class="section-title">Un físico que reinventó la comunicación humana</h2>
+
+    <p class="prose">
+      El 12 de marzo de 1989, en las instalaciones del CERN en Ginebra, un ingeniero de software entregó a su supervisor un documento titulado <em>"Information Management: A Proposal"</em>. El supervisor, Mike Sendall, garabateó en el margen cuatro palabras que pasaron a la historia: <strong>"Vague but exciting"</strong> (Vago pero emocionante). Esa propuesta se convertiría en la World Wide Web.
+    </p>
+
+    <p class="prose">
+      Timothy John Berners-Lee nació el 8 de junio de 1955 en Londres. Sus padres —Conway Berners-Lee y Mary Lee Woods— fueron matemáticos que trabajaron en el <strong>Ferranti Mark 1</strong>, uno de los primeros ordenadores comerciales del mundo. La tecnología corrió por sus venas desde la infancia, pero nadie imaginó que su hijo reescribiría las reglas de la civilización.
+    </p>
+
+    <!-- Cards de datos -->
+    <div class="data-row">
+      <div class="data-card">
+        <div class="data-num">1989</div>
+        <div class="data-desc">Año de la propuesta original de la WWW presentada en el CERN</div>
+      </div>
+      <div class="data-card">
+        <div class="data-num">5<sup>B+</sup></div>
+        <div class="data-desc">Usuarios de internet en el mundo, todos herederos de su trabajo</div>
+      </div>
+      <div class="data-card">
+        <div class="data-num">$0</div>
+        <div class="data-desc">Lo que cobró por ceder libremente la World Wide Web al mundo</div>
+      </div>
+    </div>
+
+
+    <!-- ── LÍNEA DEL TIEMPO ── -->
+    <div class="timeline">
+      <div class="timeline-heading">Cronología · Vida y obra</div>
+
+      <div class="tl-item">
+        <div class="tl-year">1955</div>
+        <div class="tl-track"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <h4>Nacimiento en Londres</h4>
+          <p>Nace en Shepherd's Bush. Sus padres trabajan con los primeros ordenadores comerciales del mundo: el Ferranti Mark 1.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">1976</div>
+        <div class="tl-track"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <h4>Licenciatura en Oxford</h4>
+          <p>Obtiene su grado en física con honores en el Queen's College de la Universidad de Oxford.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">1989</div>
+        <div class="tl-track"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <h4>La propuesta que cambió el mundo</h4>
+          <p>Trabajando en el CERN, presenta su sistema de hipertexto distribuido para gestionar información científica. Su jefe la califica: <em>"Vague but exciting."</em></p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">1991</div>
+        <div class="tl-track"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <h4>Primer sitio web de la historia</h4>
+          <p>Lanza <strong>info.cern.ch</strong>, el primer servidor y página web del mundo. La web abre sus puertas al público general.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">1993</div>
+        <div class="tl-track"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <h4>La web se vuelve dominio público</h4>
+          <p>El CERN cede la tecnología al dominio público de forma gratuita y sin restricciones. Cualquier persona puede usarla, modificarla y construir sobre ella.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">1994</div>
+        <div class="tl-track"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <h4>Fundación del W3C</h4>
+          <p>Funda el World Wide Web Consortium en el MIT. La organización establecerá los estándares abiertos que mantienen la web unida.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">2004</div>
+        <div class="tl-track"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <h4>Caballero del Imperio Británico</h4>
+          <p>La Reina Isabel II le otorga el título de Caballero. Se convierte en <strong>Sir Timothy Berners-Lee</strong>.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year">2018</div>
+        <div class="tl-track"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <h4>Inrupt y el proyecto Solid</h4>
+          <p>Cofunda Inrupt para desarrollar Solid, una plataforma que devuelve el control de los datos personales a los usuarios, descentralizando la web.</p>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Pull quote -->
+    <div class="pull-quote">
+      <p>"La web es más una creación social que técnica. La diseñé para un efecto social: ayudar a las personas a trabajar juntas. No sólo para ser una red de máquinas."</p>
+      <cite>— Tim Berners-Lee · Weaving the Web (1999)</cite>
+    </div>
+
+
+    <!-- ── SECCIÓN 2: Pilares ── -->
+    <p class="section-eyebrow" style="margin-top:56px;">Legado técnico</p>
+    <h2 class="section-title">Los tres pilares de la Web</h2>
+
+    <p class="prose">
+      La genialidad de Berners-Lee no fue solo crear tecnología, sino crear tecnología <strong>abierta</strong>. Renunció a patentarla, regalando al mundo tres conceptos que hoy son tan cotidianos como el aire que respiramos.
+    </p>
+
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-acronym red">HTML</div>
+        <div class="pillar-full">HyperText Markup Language</div>
+        <p class="pillar-desc">El lenguaje que define la estructura y el contenido de cada página. La gramática universal de la web.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-acronym gold">HTTP</div>
+        <div class="pillar-full">HyperText Transfer Protocol</div>
+        <p class="pillar-desc">El protocolo que permite a los servidores y navegadores comunicarse para transferir información.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-acronym blue">URL</div>
+        <div class="pillar-full">Uniform Resource Locator</div>
+        <p class="pillar-desc">El sistema de direcciones únicas que permite encontrar cualquier recurso en el universo digital.</p>
+      </div>
+    </div>
+
+
+    <!-- Separador ornamental -->
+    <div class="ornament">· · ·</div>
+
+
+    <!-- ── SECCIÓN 3: Impacto ── -->
+    <p class="section-eyebrow">Impacto</p>
+    <h2 class="section-title">El regalo más grande de la historia moderna</h2>
+
+    <p class="prose">
+      En 1993, el CERN tomó una decisión extraordinaria: cedió la tecnología de la World Wide Web al dominio público de forma gratuita y sin restricciones. Fue un momento bisagra. Cualquier persona, empresa o gobierno podía usar, modificar y construir sobre la web sin pagar un centavo.
+    </p>
+
+    <p class="prose">
+      ¿Qué habría pasado si Berners-Lee hubiera patentado la web? Probablemente seguiría siendo una herramienta científica restringida. En cambio, en apenas tres décadas se convirtió en la infraestructura sobre la que se construyó la economía digital, la comunicación global y el conocimiento compartido de la humanidad.
+    </p>
+
+    <div class="legacy-box">
+      <div class="legacy-box-label">Presente · Proyecto Solid</div>
+      <p>Hoy Berners-Lee lidera <strong>Inrupt</strong>, empresa que trabaja en <strong>Solid</strong>: una plataforma que busca devolver el control de los datos personales a los usuarios, descentralizando nuevamente la web que él mismo construyó. Su lucha no terminó en 1991. Continúa.</p>
+    </div>
+
+    <p class="prose">
+      En el año 2012, durante la ceremonia de apertura de los Juegos Olímpicos de Londres, Berners-Lee apareció en el estadio ante miles de personas y millones de televidentes, tecleando en un ordenador. En la pantalla apareció un mensaje que resumía toda su filosofía: <strong>"This is for everyone."</strong> Esta es para todos.
+    </p>
+
+
+    <!-- Scroll to top -->
+    <button class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 12V4M4 8l4-4 4 4"/>
+      </svg>
+      Volver al inicio
+    </button>
+
+  </div><!-- /article-inner -->
+</main>
+
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="article-footer">
+  <button class="footer-back" onclick="history.back()">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"
+         stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 3L5 8L10 13"/>
+    </svg>
+    Portada
+  </button>
+
+  <span class="footer-brand">index.html</span>
+
+  <button class="footer-next">
+    Siguiente
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"
+         stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 3l5 5-5 5"/>
+    </svg>
+  </button>
+</footer>
+
+
+<script>
+  // Animación de timeline al hacer scroll
+  const items = document.querySelectorAll('.tl-item');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  items.forEach((el, i) => {
+    el.style.transitionDelay = (i * 0.07) + 's';
+    io.observe(el);
+  });
+</script>
+
+</body>
+</html>
